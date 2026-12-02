@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "ad": "Minimalist Deri Kapaklı Defter",
+    "kategori": "Defterler",
+    "fiyat": 189.9,
+    "eski_fiyat": 249.9,
+    "stok": 3,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/2c3e50/ffffff?text=Deri+Defter",
+    "kisa_aciklama": "120 yaprak, 90g fildişi kağıt, yumuşak vegan deri kapaklı günlük defter.",
+    "ozellikler": [
+      "120 Yaprak / 240 Sayfa",
+      "90g Mürekkep Geçirmez Kağıt",
+      "Kalem Tut\nma Halkası ve Ayraç"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "Pirinç Mekanik Kurşun Kalem 0.5mm",
+    "kategori": "Kalemler",
+    "fiyat": 349.0,
+    "eski_fiyat": null,
+    "stok": 15,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/d35400/ffffff?text=Pirinç+Kalem",
+    "kisa_aciklama": "Ağırlık dengeli, pirinç gövdeli profesyonel çizim ve yazım kalemi.",
+    "ozellikler": [
+      "0.5mm Uç Uyumluluğu",
+      "Masif Pirinç Gövde",
+      "Gizlenebilir Uç Mekanizması"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "Pastel Tonlar Fosforlu Kalem Seti (6'lı)",
+    "kategori": "Kalemler",
+    "fiyat": 129.5,
+    "eski_fiyat": 159.9,
+    "stok": 2,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/16a085/ffffff?text=Pastel+Kalem",
+    "kisa_aciklama": "Göz yormayan pastel renklerde, kesik uçlu fosforlu kalem seti.",
+    "ozellikler": [
+      "6 Farklı Pastel Renk",
+      "Kurumaya Dayanıklı Mürekkep",
+      "Bulaşma Yapmaz"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "Ayarlanabilir Masaüstü Kitaplık ve Düzenleyici",
+    "kategori": "Masa Düzeni",
+    "fiyat": 450.0,
+    "eski_fiyat": 520.0,
+    "stok": 8,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/8e44ad/ffffff?text=Masa+Duzenleyici",
+    "kisa_aciklama": "Doğal ahşap dokulu, masanıza uyum sağlayacak uzatılabilir masa düzenleyici.",
+    "ozellikler": [
+      "Doğal Ahşap Kaplama",
+      "Ayarlanabilir Genişlik (35-65 cm)",
+      "Kolay Kurulum"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "Japon Kalite Silgi ve Hassas Kalemtıraş Seti",
+    "kategori": "Aksesuarlar",
+    "fiyat": 75.0,
+    "eski_fiyat": null,
+    "stok": 25,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/f39c12/ffffff?text=Silgi+Seti",
+    "kisa_aciklama": "İz bırakmayan tozsuz silgi ve hazneli metal kalemtıraş.",
+    "ozellikler": [
+      "Fitalatsız Tozsuz Silgi",
+      "Çift Girişli Metal Bıçak",
+      "Ergonomik Tasarım"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "Spiralli Kareli Bloknot (A5)",
+    "kategori": "Defterler",
+    "fiyat": 65.0,
+    "eski_fiyat": 85.0,
+    "stok": 4,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/27ae60/ffffff?text=Kareli+Bloknot",
+    "kisa_aciklama": "Not almak, eskiz yapmak ve planlama için ideal spiralli bloknot.",
+    "ozellikler": [
+      "A5 Boyut",
+      "Mikro Perfore Kolay Kopartılır Yapraklar",
+      "Dayanıklı Kraft Kapak"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "Manyetik Kapaklı Kalem Kutusu",
+    "kategori": "Masa Düzeni",
+    "fiyat": 210.0,
+    "eski_fiyat": null,
+    "stok": 12,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/c0392b/ffffff?text=Kalem+Kutusu",
+    "kisa_aciklama": "Minimalist tasarımlı, mıknatıslı kilit mekanizmasına sahip kalem kutusu.",
+    "ozellikler": [
+      "Manyetik Kilit",
+      "Çizilmeye Dayanıklı Yüzey",
+      "Kompakt ve Hafif"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "Sanatsal Çift Uçlu Fırça Kalem Seti (12'li)",
+    "kategori": "Kalemler",
+    "fiyat": 320.0,
+    "eski_fiyat": 390.0,
+    "stok": 1,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/2980b9/ffffff?text=Firca+Kalem",
+    "kisa_aciklama": "Kaligrafi ve el yazısı çalışmaları için esnek uçlu fırça kalemler.",
+    "ozellikler": [
+      "Esnek Naylon Fırça Uç",
+      "İnce Detay Ucu (0.4mm)",
+      "Su Bazlı Yıkanabilir Mürekkep"
+    ]
+  }
+]

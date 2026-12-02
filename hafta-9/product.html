@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı | Atölye Kırtasiye</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --card-bg: #ffffff;
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --border-color: #dee2e6;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+        .logo { font-weight: bold; font-size: 1.5rem; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 500; }
+        .cart-icon {
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        .product-detail {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        @media(max-width: 768px) {
+            .product-detail { grid-template-columns: 1fr; }
+        }
+        .product-detail img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .details-info h1 { margin-top: 0; font-size: 2rem; color: var(--primary); }
+        .category-tag {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .rating { color: #f39c12; margin-bottom: 1rem; }
+        .price-box { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-bottom: 1rem; }
+        .old-price { font-size: 1rem; text-decoration: line-through; color: #95a5a6; margin-left: 0.5rem; }
+        .features-list { margin: 1rem 0; padding-left: 1.2rem; }
+        .features-list li { margin-bottom: 0.5rem; color: #555; }
+        .stock-status { font-weight: bold; margin-bottom: 1rem; }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .quantity-selector button {
+            padding: 0.5rem 1rem;
+            background: var(--border-color);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        .quantity-selector input {
+            width: 50px;
+            text-align: center;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+        .btn:hover { background: var(--accent); }
+        .btn:disabled { background: #bdc3c7; cursor: not-allowed; }
+        /* Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: none; justify-content: flex-end; z-index: 1000;
+        }
+        .modal {
+            background: var(--card-bg); width: 400px; height: 100%; padding: 2rem;
+            display: flex; flex-direction: column; box-shadow: -2px 0 10px rgba(0,0,0,0.1); overflow-y: auto;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem; }
+        .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        .cart-items { flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        .cart-footer { border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+        footer { background: var(--card-bg); border-top: 1px solid var(--border-color); text-align: center; padding: 2rem; margin-top: 4rem; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Atölye Kırtasiye</a>
+            <nav class="nav-links">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="contact.html">İletişim</a>
+                <div class="cart-icon" onclick="toggleCart()">
+                    Sepetim (<span id="sepet-sayac">0</span>)
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" id="detay-container">
+        <!-- Dinamik içerik gelecek -->
+    </div>
+
+    <!-- Sepet Modal -->
+    <div class="modal-overlay" id="sepet-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Sepetiniz</h2>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="sepet-liste"></div>
+            <div class="cart-footer">
+                <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                    <span>Toplam:</span>
+                    <span id="sepet-toplam">0.00 TL</span>
+                </div>
+                <button class="btn" style="width:100%;" onclick="sepetiTemizle()">Sepeti Temizle</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Atölye Kırtasiye. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        let aktifUrun = null;
+        let sepet = JSON.parse(localStorage.getItem('sepet')) || [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const urunId = parseInt(urlParams.get('id'));
+
+            fetch('products.json')
+                .then(res => res.json())
+                .then(data => {
+                    aktifUrun = data.find(u => u.id === urunId);
+                    const container = document.getElementById('detay-container');
+
+                    if (!aktifUrun) {
+                        container.innerHTML = `<h2 style="text-align:center; padding: 4rem 0;">Ürün bulunamadı veya kaldırıldı.</h2>`;
+                        return;
+                    }
+
+                    container.innerHTML = `
+                        <div class="product-detail">
+                            <div>
+                                <img src="${aktifUrun.gorsel}" alt="${aktifUrun.ad}">
+                            </div>
+                            <div class="details-info">
+                                <span class="category-tag">${aktifUrun.kategori}</span>
+                                <h1>${aktifUrun.ad}</h1>
+                                <div class="rating">Puan: ${aktifUrun.puan} / 5.0</div>
+                                <div class="price-box">
+                                    ${aktifUrun.fiyat.toFixed(2)} TL
+                                    ${aktifUrun.eski_fiyat ? `<span class="old-price">${aktifUrun.eski_fiyat.toFixed(2)} TL</span>` : ''}
+                                </div>
+                                <p>${aktifUrun.kisa_aciklama}</p>
+                                
+                                <div class="stock-status" style="color: ${aktifUrun.stok > 0 ? '#27ae60' : '#e74c3c'}">
+                                    ${aktifUrun.stok > 0 ? `Stok Durumu: ${aktifUrun.stok} adet kaldı` : 'Tükendi'}
+                                </div>
+
+                                <strong>Teknik Özellikler:</strong>
+                                <ul class="features-list">
+                                    ${aktifUrun.ozellikler.map(o => `<li>${o}</li>`).join('')}
+                                </ul>
+
+                                ${aktifUrun.stok > 0 ? `
+                                    <div class="quantity-selector">
+                                        <button onclick="adetDegistir(-1)">-</button>
+                                        <input type="text" id="adet-input" value="1" readonly>
+                                        <button onclick="adetDegistir(1)">+</button>
+                                    </div>
+                                    <button class="btn" onclick="sepeteEkleDetay()">Sepete Ekle</button>
+                                ` : `<button class="btn" disabled>Tükendi</button>`}
+                            </div>
+                        </div>
+                    `;
+                    sepetiGuncelle();
+                });
+        });
+
+        function adetDegistir(miktar) {
+            const input = document.getElementById('adet-input');
+            let mevcutAdet = parseInt(input.value);
+            mevcutAdet += miktar;
+            if (mevcutAdet >= 1 && mevcutAdet <= aktifUrun.stok) {
+                input.value = mevcutAdet;
+            }
+        }
+
+        function sepeteEkleDetay() {
+            const adet = parseInt(document.getElementById('adet-input').value);
+            const mevcut = sepet.find(item => item.id === aktifUrun.id);
+
+            if (mevcut) {
+                if (mevcut.adet + adet <= aktifUrun.stok) {
+                    mevcut.adet += adet;
+                } else {
+                    alert('Stok sınırına ulaşıldı!');
+                    return;
+                }
+            } else {
+                sepet.push({ id: aktifUrun.id, ad: aktifUrun.ad, fiyat: aktifUrun.fiyat, adet: adet, gorsel: aktifUrun.gorsel });
+            }
+
+            localStorage.setItem('sepet', JSON.stringify(sepet));
+            sepetiGuncelle();
+            toggleCart();
+        }
+
+        function sepetiGuncelle() {
+            const toplamAdet = sepet.reduce((toplam, item) => toplam + item.adet, 0);
+            document.getElementById('sepet-sayac').textContent = toplamAdet;
+
+            const liste = document.getElementById('sepet-liste');
+            let toplamTutar = 0;
+
+            liste.innerHTML = sepet.map(item => {
+                toplamTutar += item.fiyat * item.adet;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.gorsel}" style="width:50px; height:50px; object-fit:cover; border-radius:4px;">
+                        <div>
+                            <h4 style="margin:0; font-size:0.9rem;">${item.ad}</h4>
+                            <span style="font-size:0.8rem; color:#666;">${item.adet} x ${item.fiyat.toFixed(2)} TL</span>
+                        </div>
+                        <button class="close-btn" style="font-size:1rem;" onclick="sepettenCikar(${item.id})">&times;</button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('sepet-toplam').textContent = toplamTutar.toFixed(2) + ' TL';
+        }
+
+        function sepettenCikar(id) {
+            sepet = sepet.filter(item => item.id !== id);
+            localStorage.setItem('sepet', JSON.stringify(sepet));
+            sepetiGuncelle();
+        }
+
+        function sepetiTemizle() {
+            sepet = [];
+            localStorage.setItem('sepet', JSON.stringify(sepet));
+            sepetiGuncelle();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('sepet-modal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+    </script>
+  <script src="app.js"></script>
+</body>
+</html>
